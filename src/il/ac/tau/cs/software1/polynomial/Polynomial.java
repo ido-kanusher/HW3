@@ -89,7 +89,7 @@ public class Polynomial {
 		for (int i = 0; i < newCoefficients.length; i++) {
 			newCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
 		}
-		return new Polynomial(newCoefficients);	
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -143,7 +143,7 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		double firstDerivative = getFirstDerivation().computePolynomial(x);
+		return (firstDerivative == 0 && getFirstDerivation().getFirstDerivation().computePolynomial(x) != 0);
 	}
 }
